@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sana 💜</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  overflow-x:hidden;
+  color:white;
+  text-align:center;
+  background:
+    radial-gradient(circle at 20% 30%, #3b0a57, transparent 40%),
+    radial-gradient(circle at 80% 70%, #5f1a87, transparent 40%),
+    linear-gradient(135deg, #0f001c, #2b0040, #4a0072);
+}
+
+.page{min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:30px; padding-bottom:180px;}
+.hidden{display:none;}
+.card{background:rgba(0,0,0,0.4); backdrop-filter:blur(10px); border-radius:20px; padding:30px; width:90%; max-width:600px; position:relative; overflow:hidden;}
+button{margin-top:20px; padding:12px 25px; border:none; border-radius:12px; font-size:18px; background:#a855f7; color:white; cursor:pointer; transition:0.3s;}
+button:hover{transform:scale(1.08);}
+
+/* Hearts */
+.heart{position:fixed; bottom:-20px; font-size:20px; animation:floatUp 5s linear infinite;}
+@keyframes floatUp{100%{transform:translateY(-110vh);opacity:0;}}
+
+/* Confetti */
+.confetti{position:fixed; width:8px; height:8px; top:-10px; animation:fall 4s linear infinite;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);}}
+
+/* Candles */
+.cake{display:flex; flex-wrap:wrap; justify-content:center; gap:8px;}
+
+/* Journey Slides Alignment */
+#journeyContainer{
+  padding:0;
+  margin:0;
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center; /* center slides horizontally */
+  justify-content:center; /* center vertically inside card */
+  width:100%;
+}
+
+.slide{
+  opacity:0;
+  display:flex;
+  flex-direction:column; /* stack text vertically */
+  align-items:center;     /* center horizontally */
+  justify-content:center;
+  width:100%;
+  margin:20px 0;
+}
+
+.slide span{
+  text-align:center;  /* center text */
+  line-height:1.5;
+  font-size:20px;
+  max-width:90%;
+  word-wrap:break-word;
+}
+
+/* Slide Animations */
+@keyframes slideInLeft{from{transform:translateX(-150%);} to{transform:translateX(0);}}
+@keyframes slideInRight{from{transform:translateX(150%);} to{transform:translateX(0);}}
+@keyframes slideInTop{from{transform:translateY(-100%);} to{transform:translateY(0);}}
+@keyframes slideInBottom{from{transform:translateY(100%);} to{transform:translateY(0);}}
+
+.fadeInUp{animation:fadeUp 1.2s forwards; opacity:0;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);}}
+.icon{font-size:40px; margin:10px; display:inline-block; opacity:0; animation:fadeUp 1s forwards;}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+  <div class="card">
+    <h1>🎉 Happy 18th Birthday Sana 💜</h1>
+    <p>Pick a BTS song and blow all 18 candles 🎂</p>
+    <div id="cake" class="cake"></div>
+    <button onclick="goToJourney()">Continue Journey ✨</button>
+  </div>
+</div>
+
+<!-- PAGE 2 (Journey Slideshow) -->
+<div id="page2" class="page hidden">
+  <div class="card" id="journeyContainer" style="min-height:350px;"></div>
+</div>
+
+<!-- PAGE 3 (Poem Page) -->
+<div id="pagePoem" class="page hidden">
+  <div class="card" id="poemContainer" style="min-height:400px;"></div>
+  <button onclick="goToJourneyContinues()">Next →</button>
+</div>
+
+<!-- PAGE 4 (Her Journey Continues Page) -->
+<div id="pageJourney" class="page hidden">
+  <div class="card">
+    <h1 class="fadeInUp">✨ Her Journey Continues ✨</h1>
+    <div id="icons" style="margin:20px;"></div>
+    <p class="fadeInUp" style="margin-top:20px; font-size:20px;">
+      Sana just turned 18 and the adventure has only just begun!<br>
+      New dreams, wild ideas, mysteries to solve, and endless magic to discover. Keep being awesome 💜
+    </p>
+    <button onclick="goToFinal()">🎉 Celebrate Now!</button>
+  </div>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div id="page3" class="page hidden">
+  <div class="card">
+    <h1>🎂 Congratulations Sana 💜</h1>
+    <p>You completed the journey! Wishing you endless happiness 🎉</p>
+  </div>
+</div>
+
+<!-- Spotify -->
+<div id="musicPlayer" style="z-index:1000; position:fixed; bottom:0; left:0; width:100%; background:rgba(0,0,0,0.7); padding:10px;">
+  <button onclick="confirmSong()" id="musicBtn">I Picked A BTS Song 💜</button>
+  <iframe style="border-radius:12px" 
+          src="https://open.spotify.com/embed/playlist/1gmqoNwL1UAHtJa9hDsSky" 
+          width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+          loading="lazy" allow="autoplay; encrypted-media" allowfullscreen alt="">
+  </iframe>
+</div>
+
+<script>
+/* Hearts */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💜";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},600);
+
+/* Confetti */
+setInterval(()=>{
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.background=`hsl(${Math.random()*360},80%,60%)`;
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),5000);
+},150);
+
+/* Candles */
+let cake=document.getElementById("cake");
+let blownCount=0;
+for(let i=0;i<18;i++){
+  let candle=document.createElement("div");
+  candle.style.width="18px";
+  candle.style.height="60px";
+  candle.style.background="#ffd1dc";
+  candle.style.borderRadius="6px";
+  candle.style.position="relative";
+
+  let flame=document.createElement("div");
+  flame.style.width="10px";
+  flame.style.height="15px";
+  flame.style.background="orange";
+  flame.style.borderRadius="50%";
+  flame.style.position="absolute";
+  flame.style.top="-18px";
+  flame.style.left="4px";
+  candle.appendChild(flame);
+
+  candle.onclick=()=>{
+    if(flame.style.display !== "none"){
+      flame.style.display="none";
+      blownCount++;
+    }
+  };
+  cake.appendChild(candle);
+}
+
+/* Spotify Confirmation */
+let songConfirmed=false;
+function confirmSong(){
+  songConfirmed=true;
+  document.getElementById("musicBtn").innerText="Song Confirmed 🎶";
+}
+
+/* Page Navigation */
+function goToJourney(){
+  if(!songConfirmed){ alert("Please pick a BTS song 🎵"); return; }
+  if(blownCount < 18){ alert("Blow all 18 candles 🎂"); return; }
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+  startJourney();
+}
+
+/* Journey Slides */
+const journeySlides=[
+  { text:"2019 — BTS entered your life 💜" },
+  { text:"Kim Taehyung became your favourite 🌸" },
+  { text:"2020 — BTS stayed with you 🎶" },
+  { text:"Exploring paranormal & curious things 👻" },
+  { text:"Learning something new every day 📚" },
+  { text:"Her Personality 🌟 — Funny, charismatic, smart, loves cute things 💜🐱🎀" },
+  { text:"Her Aspirations 🧠 — Dreaming of becoming a psychologist and learning about the world 🌍🧠" },
+  { text:"Future Adventures 🌈 — The adventure continues! ✨" }
+];
+
+const directions=['left','right','top','bottom'];
+
+function startJourney(){
+  const container=document.getElementById("journeyContainer");
+  let i=0;
+  function showMessage(){
+    if(i>=journeySlides.length){
+      setTimeout(()=>{
+        document.getElementById("page2").classList.add("hidden");
+        document.getElementById("pagePoem").classList.remove("hidden");
+        showPoem();
+      },1500);
+      return;
+    }
+    const slide=journeySlides[i];
+    const msg=document.createElement("div");
+    msg.className="slide";
+
+    const span=document.createElement("span");
+    span.innerText=slide.text;
+    msg.appendChild(span);
+
+    container.appendChild(msg);
+
+    const dir=directions[Math.floor(Math.random()*directions.length)];
+    switch(dir){
+      case 'left': msg.style.animation='slideInLeft 1s forwards'; break;
+      case 'right': msg.style.animation='slideInRight 1s forwards'; break;
+      case 'top': msg.style.animation='slideInTop 1s forwards'; break;
+      case 'bottom': msg.style.animation='slideInBottom 1s forwards'; break;
+    }
+    msg.style.opacity=1;
+    i++;
+    setTimeout(showMessage, 2500);
+  }
+  showMessage();
+}
+
+/* Poem Page */
+const poemText=`She laughs, she lights up every space,
+Funny, smart, with a charming grace.
+Loves all things cute, yet dreams so deep,
+A mind that wonders, a heart to keep.
+
+Just became an adult, stepping new,
+Curious about everything, old and new.
+Paranormal whispers, the world’s affairs,
+Always learning, noticing, always cares.
+
+Kind at heart, even when she’s mad,
+Tough on the outside, but soft, not bad.
+Straightforward, sharp, she sees it all,
+Calculating, wise, she rises tall.
+
+Though the world is cruel, she still is kind,
+A unique soul, one of a kind.
+She wants to feel special, and she should,
+Because being Sana is being good.
+
+...and her journey tho? it still goes onnnnnnnn like she just keeps living doing wild crazy cool stuff every damn day lol`;
+
+function showPoem(){ document.getElementById("poemContainer").innerText = poemText; }
+
+function goToJourneyContinues(){
+  document.getElementById("pagePoem").classList.add("hidden");
+  document.getElementById("pageJourney").classList.remove("hidden");
+  showJourneyIcons();
+}
+
+/* Journey Continues Page */
+const iconsList=["🐱","🎶","🧠","👻","🌍"];
+
+function showJourneyIcons(){
+  const iconsDiv=document.getElementById("icons");
+  iconsList.forEach((icon,i)=>{
+    let span=document.createElement("span");
+    span.className="icon";
+    span.innerText=icon;
+    span.style.animationDelay=(i*0.3)+"s";
+    iconsDiv.appendChild(span);
+  });
+}
+
+function goToFinal(){
+  document.getElementById("pageJourney").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
